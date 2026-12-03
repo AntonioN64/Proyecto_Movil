@@ -29,35 +29,28 @@ class TareApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<ThemeMode>(
-      valueListenable: temaApp,
-      builder: (context, modo, _) {
-        return MaterialApp(
-          title: 'TareApp',
-          debugShowCheckedModeBanner: false,
-          theme: ThemeData(colorSchemeSeed: colorPrincipal, brightness: Brightness.light, useMaterial3: true),
-          darkTheme: ThemeData(colorSchemeSeed: colorPrincipal, brightness: Brightness.dark, useMaterial3: true),
-          themeMode: modo,
-          locale: const Locale('es', 'MX'),
-          supportedLocales: const [Locale('es', 'MX'), Locale('es'), Locale('en')],
-          localizationsDelegates: const [
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          initialRoute: Sesion.usuarioId == null ? '/login' : '/inicio',
-          routes: {
-            '/login': (context) => const LoginScreen(),
-            '/registro': (context) => const RegistroScreen(),
-            '/recuperar': (context) => const RecuperarScreen(),
-            '/inicio': (context) => const InicioScreen(),
-            '/tarea': (context) => const TareaDetalleScreen(),
-            '/tarea_form': (context) => const TareaFormScreen(),
-            '/materia': (context) => const MateriaDetalleScreen(),
-            '/materia_form': (context) => const MateriaFormScreen(),
-            '/editar_perfil': (context) => const EditarPerfilScreen(),
-          },
-        );
+    return MaterialApp(
+      title: 'TareApp',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(colorSchemeSeed: colorPrincipal, brightness: Brightness.dark, useMaterial3: true),
+      locale: const Locale('es', 'MX'),
+      supportedLocales: const [Locale('es', 'MX'), Locale('es'), Locale('en')],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      initialRoute: Sesion.usuarioId == null ? '/login' : '/inicio',
+      routes: {
+        '/login': (context) => const LoginScreen(),
+        '/registro': (context) => const RegistroScreen(),
+        '/recuperar': (context) => const RecuperarScreen(),
+        '/inicio': (context) => const InicioScreen(),
+        '/tarea': (context) => const TareaDetalleScreen(),
+        '/tarea_form': (context) => const TareaFormScreen(),
+        '/materia': (context) => const MateriaDetalleScreen(),
+        '/materia_form': (context) => const MateriaFormScreen(),
+        '/editar_perfil': (context) => const EditarPerfilScreen(),
       },
     );
   }

@@ -66,7 +66,6 @@ class _PerfilScreenState extends State<PerfilScreen> {
   @override
   Widget build(BuildContext context) {
     final u = _usuario;
-    final oscuro = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Perfil')),
@@ -113,13 +112,6 @@ class _PerfilScreenState extends State<PerfilScreen> {
                               await Navigator.pushNamed(context, '/editar_perfil');
                               _cargar();
                             },
-                          ),
-                          const Divider(height: 1),
-                          SwitchListTile(
-                            secondary: const Icon(Icons.dark_mode_outlined),
-                            title: const Text('Tema oscuro'),
-                            value: oscuro,
-                            onChanged: (valor) => Sesion.cambiarTema(valor),
                           ),
                           const Divider(height: 1),
                           ListTile(

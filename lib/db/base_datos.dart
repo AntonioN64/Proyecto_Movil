@@ -6,7 +6,6 @@ import '../models/materia.dart';
 import '../models/tarea.dart';
 import '../models/usuario.dart';
 
-// Base de datos SQLite
 class BaseDatos {
   static Database? _db;
 
